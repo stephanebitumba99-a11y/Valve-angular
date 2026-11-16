@@ -1,0 +1,45 @@
+<header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 font-sans backdrop-blur sm:px-6 lg:px-8">
+
+  <!-- Menu (mobile) -->
+  <button type="button" (click)="menuToggle.emit()" aria-label="Ouvrir le menu"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#042a4e] hover:bg-neutral-100 lg:hidden">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+
+  <!-- Fil d'Ariane -->
+  <p class="hidden min-w-0 items-center gap-2 truncate text-xs font-semibold uppercase tracking-wider text-neutral-700 md:flex">
+    Console administrative
+    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8a5a2b]"></span>
+    <span class="truncate normal-case tracking-normal text-[#8a5a2b]">Secrétariat Général UNIKIK</span>
+  </p>
+
+  <div class="flex-1"></div>
+
+  <!-- Recherche -->
+  <div class="flex min-w-0 max-w-xs flex-1 items-center gap-2 rounded-lg bg-[#f1f3f5] px-3 py-2.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#042a4e] sm:max-w-sm">
+    <svg class="shrink-0 text-neutral-600" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Rechercher un acte scellé..."
+           (input)="search.emit($any($event.target).value)"
+           class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-neutral-500" />
+  </div>
+
+  <!-- Notifications -->
+  <button type="button" aria-label="Notifications"
+          class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>
+    </svg>
+    <span class="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white"></span>
+  </button>
+
+  <!-- Profil -->
+  <div class="flex shrink-0 items-center gap-3">
+    <p class="hidden text-right leading-tight sm:block">
+      <span class="block text-sm font-bold text-[#042a4e]">{{ nom }}</span>
+      <span class="block text-xs text-neutral-600">{{ user?.email }}</span>
+    </p>
+    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1f3a5f] text-sm font-bold text-white" aria-hidden="true">
+      {{ initiales }}
+    </span>
+  </div>
+</header>

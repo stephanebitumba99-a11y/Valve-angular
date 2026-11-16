@@ -1,0 +1,226 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate
+      class="mx-auto w-full max-w-5xl space-y-6 font-sans text-[#042a4e]">
+
+  <!-- ============ En-tête de page ============ -->
+  <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#8a5a2b] sm:text-sm">
+          <span>Système de diffusion officielle</span>
+          <span class="flex items-center gap-2 text-neutral-500">
+            <span class="h-1.5 w-1.5 rounded-full bg-neutral-300"></span> Rectorat UNIKIK
+          </span>
+        </p>
+        <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">Nouvelle publication</h1>
+        <p class="mt-2 max-w-xl text-[15px] text-neutral-600 sm:text-base">
+          Rédiger, sceller et diffuser un avis, communiqué ou horaire académique officiel sur le réseau des valves numériques universitaires.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  @if (globalError()) {
+    <p class="rounded-lg bg-[#fdecea] px-4 py-3 text-sm font-medium text-[#c0392b]" role="alert">{{ globalError() }}</p>
+  }
+
+  @if (success()) {
+    <p class="rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800" role="status">
+      ✓ {{ success() }}
+    </p>
+  }
+
+  <!-- ============ 1. Informations générales ============ -->
+  <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="flex items-center gap-3 text-lg font-bold sm:text-xl">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-base">1</span>
+        Informations générales
+      </h2>
+      <span class="rounded bg-neutral-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-neutral-500">Requis</span>
+    </div>
+
+    <div class="mt-6 space-y-5">
+      <!-- Titre -->
+      <div>
+        <label for="titre" class="mb-2 block text-sm font-medium text-neutral-800">Titre de la publication <span class="text-red-600">*</span></label>
+        <input id="titre" type="text" formControlName="titre"
+               placeholder="Ex: Avis relatif au paiement de la deuxième tranche des frais académiques 2025-2026"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-500 focus:border-[#042a4e] focus:bg-white" />
+        @if (errorOf('titre'); as e) { <p class="mt-1.5 text-sm text-[#c0392b]">{{ e }}</p> }
+      </div>
+
+      <!-- Référence + catégorie -->
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="reference" class="mb-2 block text-sm font-medium text-neutral-800">Référence administrative / N° officiel <span class="text-red-600">*</span></label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500">#</span>
+            <input id="reference" type="text" formControlName="reference" placeholder="UNIKIK/REC/CAB/2026/042"
+                   class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] py-3.5 pl-9 pr-4 text-base outline-none transition placeholder:text-neutral-500 focus:border-[#042a4e] focus:bg-white" />
+          </div>
+          @if (errorOf('reference'); as e) { <p class="mt-1.5 text-sm text-[#c0392b]">{{ e }}</p> }
+        </div>
+
+        <div>
+          <label for="category" class="mb-2 block text-sm font-medium text-neutral-800">Catégorie des valves <span class="text-red-600">*</span></label>
+          <select id="category" formControlName="category"
+                  class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition focus:border-[#042a4e] focus:bg-white">
+            @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+          @if (errorOf('category'); as e) { <p class="mt-1.5 text-sm text-[#c0392b]">{{ e }}</p> }
+        </div>
+      </div>
+
+      <!-- Étudiants ciblés -->
+      <div>
+        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+          <label for="cible" class="text-sm font-medium text-neutral-800">Étudiants ciblés <span class="text-red-600">*</span></label>
+          <span class="text-xs text-neutral-500">Promotion, Faculté ou groupe spécifique</span>
+        </div>
+        <input id="cible" type="text" formControlName="etudiant_cible" list="liste-cibles"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition focus:border-[#042a4e] focus:bg-white" />
+        <datalist id="liste-cibles">
+          @for (c of cibles; track c) { <option [value]="c"></option> }
+        </datalist>
+        @if (errorOf('etudiant_cible'); as e) { <p class="mt-1.5 text-sm text-[#c0392b]">{{ e }}</p> }
+        <p class="mt-2 text-xs text-neutral-500">Permet de filtrer l'affichage sur les valves numériques dédiées aux facultés concernées.</p>
+      </div>
+
+      <!-- Degré d'urgence -->
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium text-neutral-800">Degré d'urgence &amp; Priorité d'affichage</legend>
+        <div class="grid gap-3 sm:grid-cols-3">
+          @for (u of urgences; track u.value) {
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-transparent px-4 py-3 transition has-[:checked]:border-[#042a4e]"
+                   [class]="u.style === 'urgent' ? 'bg-[#fdecea] text-[#c0392b]' : u.style === 'important' ? 'bg-[#f1f3f5] text-[#8a5a2b]' : 'bg-[#f1f3f5]'">
+              <input type="radio" formControlName="degre_urgence" [value]="u.value" class="h-5 w-5 shrink-0 accent-[#042a4e]" />
+              <span class="leading-tight">
+                <span class="block text-sm font-bold">{{ u.titre }}</span>
+                <span class="block text-xs">{{ u.sous }}</span>
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ============ 2. Contenu ============ -->
+  <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="flex items-center gap-3 text-lg font-bold sm:text-xl">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-base">2</span>
+        Contenu textuel &amp; Rédaction
+      </h2>
+      <span class="text-xs text-neutral-500">Français officiel</span>
+    </div>
+
+    <div class="mt-6">
+      <label for="texte" class="mb-2 block text-sm font-medium text-neutral-800">Texte intégral de l'acte académique <span class="text-red-600">*</span></label>
+      <textarea id="texte" formControlName="texte" rows="12"
+                placeholder="Rédigez ici les attendus, articles, échéances et directives du Rectorat..."
+                class="w-full resize-y rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base leading-relaxed outline-none transition placeholder:text-neutral-500 focus:border-[#042a4e] focus:bg-white"></textarea>
+      @if (errorOf('texte'); as e) { <p class="mt-1.5 text-sm text-[#c0392b]">{{ e }}</p> }
+    </div>
+  </section>
+
+  <!-- ============ 3. Pièce jointe ============ -->
+  <section class="rounded-xl bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="flex items-center gap-3 text-lg font-bold sm:text-xl">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-base">3</span>
+        Acte officiel scellé &amp; Pièce jointe
+      </h2>
+      <span class="text-xs font-semibold text-[#8a5a2b]">Optionnel</span>
+    </div>
+
+    <input #fileInput type="file" class="hidden" [accept]="accept" (change)="onFileSelected($event)" />
+
+    @if (fichier(); as f) {
+      <div class="mt-6 flex items-center gap-3 rounded-lg bg-neutral-100 p-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-red-100 text-xs font-bold text-red-600">FILE</div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-bold">{{ f.name }}</p>
+          <p class="text-xs text-neutral-500">{{ formatSize(f.size) }}</p>
+        </div>
+        <button type="button" (click)="removeFile()"
+                class="flex min-h-11 items-center rounded-md bg-white px-3 text-sm font-bold text-[#c0392b] shadow-sm hover:bg-neutral-50">Retirer</button>
+      </div>
+    } @else {
+      <div class="mt-6 flex flex-col items-center rounded-xl border-2 border-dashed px-4 py-10 text-center transition"
+           [class]="dragging() ? 'border-[#042a4e] bg-blue-50' : 'border-neutral-300'"
+           (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg>
+        </div>
+        <p class="mt-4 text-lg font-bold sm:text-xl">Glissez-déposez le document officiel revêtu du sceau</p>
+        <p class="mt-1 max-w-md text-sm text-neutral-600">
+          Document officiel scanné, arrêté rectoral ou grille horaire signée
+          ({{ accept.replaceAll('.', '').replaceAll(',', ', ').toUpperCase() }}, max. {{ maxMb }} Mo).
+        </p>
+        <button type="button" (click)="fileInput.click()"
+                class="mt-4 min-h-11 rounded-md bg-neutral-100 px-5 text-sm font-bold transition hover:bg-neutral-200">
+          Parcourir l'ordinateur
+        </button>
+      </div>
+    }
+
+    @if (fichierErreur() || serverErrors()['piece_jointe']) {
+      <p class="mt-2 text-sm text-[#c0392b]">{{ fichierErreur() || serverErrors()['piece_jointe'] }}</p>
+    }
+  </section>
+
+  <!-- ============ Barre d'actions ============ -->
+  <section class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+    <p class="flex items-start gap-2 text-xs text-neutral-600 lg:max-w-sm">
+      <svg class="mt-0.5 shrink-0" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 8v.01"/></svg>
+      Une fois diffusé, tout document scellé fait foi de notification administrative légale.
+    </p>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <button type="button" (click)="cancel()"
+              class="min-h-12 rounded-lg px-6 py-3 text-base font-bold text-neutral-700 transition hover:bg-neutral-100">Annuler</button>
+      <button type="button" (click)="showPreview.set(true)"
+              class="min-h-12 rounded-lg bg-neutral-100 px-6 py-3 text-base font-bold transition hover:bg-neutral-200">Aperçu de la publication</button>
+      <button type="submit" [disabled]="sending()"
+              class="min-h-12 rounded-lg bg-[#042a4e] px-6 py-3 text-base font-bold text-white transition hover:bg-[#063a6b] disabled:opacity-60">
+        {{ sending() ? 'Diffusion...' : 'Diffuser sur les valves' }}
+      </button>
+    </div>
+  </section>
+</form>
+
+<!-- ============ Aperçu ============ -->
+@if (showPreview()) {
+  <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-6"
+       (click)="showPreview.set(false)">
+    <div class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-[#f6f7f9] p-5 sm:rounded-2xl"
+         (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Aperçu de la publication">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#042a4e]">Aperçu</h3>
+        <button type="button" (click)="showPreview.set(false)"
+                class="flex h-10 w-10 items-center justify-center rounded-lg text-xl hover:bg-neutral-200" aria-label="Fermer">✕</button>
+      </div>
+
+      <article class="rounded-xl bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded bg-blue-100 px-2.5 py-1 text-sm font-semibold text-blue-900">{{ form.controls.category.value }}</span>
+          <span class="text-sm text-neutral-600">À l'instant</span>
+        </div>
+        <h3 class="mt-3 break-words text-xl font-extrabold leading-snug text-[#042a4e]">
+          {{ form.controls.titre.value || 'Titre de la publication' }}
+        </h3>
+        <p class="mt-2 whitespace-pre-line break-words text-neutral-600">
+          {{ form.controls.texte.value || 'Le texte de la publication apparaîtra ici.' }}
+        </p>
+        @if (fichier(); as f) {
+          <p class="mt-3 truncate rounded-lg bg-neutral-100 p-2.5 text-sm font-bold">📎 {{ f.name }}</p>
+        }
+        <p class="mt-4 break-words border-t border-neutral-100 pt-3 text-xs text-neutral-600">
+          Réf: {{ form.controls.reference.value || '—' }} • {{ form.controls.etudiant_cible.value }}
+          • Urgence : {{ form.controls.degre_urgence.value }}
+        </p>
+      </article>
+    </div>
+  </div>
+}

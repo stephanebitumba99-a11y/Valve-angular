@@ -1,0 +1,138 @@
+
+<main class="min-h-screen bg-[#f8f9fb] flex flex-col items-center px-4 pt-5 pb-10 font-sans">
+
+  <!-- En-tête -->
+  <header class="w-full max-w-[460px] text-center">
+    <div class="relative inline-block">
+      <img src="assets/logo.jpeg" alt="Logo Université de Kikwit"
+           class="block w-[100px] h-[100px] object-contain bg-white rounded-xl p-1 shadow-md" />
+      <span class="absolute -right-3 -bottom-2.5 w-[30px] h-[30px] rounded-full bg-[#042a4e]"></span>
+    </div>
+
+    <p class="mt-3.5 mb-2 text-sm font-semibold tracking-wide text-[#8a5a2b]">
+      RÉPUBLIQUE DÉMOCRATIQUE DU CONGO
+    </p>
+    <h1 class="text-[23px] font-extrabold tracking-tight text-[#042a4e]">UNIVERSITÉ DE KIKWIT</h1>
+    <p class="mt-1 mb-5 text-[12.5px] text-neutral-700">« Science - Créativité - Développement »</p>
+
+    <span class="inline-flex items-center gap-2.5 rounded-full bg-[#e9ecef] py-2.5 pl-5 pr-10 text-[14.5px] font-bold text-[#042a4e] shadow-md">
+      <i class="self-start not-italic text-lg leading-none">·</i>
+      Portail Numérique des Valves
+    </span>
+  </header>
+
+  <!-- Formulaire -->
+  <form [formGroup]="form" (ngSubmit)="submit()"
+        class="mt-[30px] flex w-full max-w-[460px] flex-col rounded-[14px] bg-white px-5 pt-5 pb-6 shadow-sm">
+
+    <!-- Identifiant -->
+    <div class="flex items-baseline justify-between gap-2">
+      <label for="identifiant" class="text-[14.5px] font-medium text-[#3b3f45]">
+        Matricule ou Identifiant institutionnel
+      </label>
+      <small class="whitespace-nowrap text-xs font-medium text-[#8a5a2b]">Ex: 2024-FS-0482</small>
+    </div>
+
+    <div class="relative mt-2.5">
+      <svg class="pointer-events-none absolute left-[18px] top-1/2 -translate-y-1/2 text-[#5f6670]"
+           viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <circle cx="9" cy="11" r="2.2"/>
+        <path d="M5.5 16.5c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4"/>
+        <path d="M15 9.5h3M15 13h3"/>
+        <path d="M8 2.5h8"/>
+      </svg>
+      <input id="identifiant" type="text" formControlName="identifiant"
+             placeholder="Ex: 2024-FS-0482" autocomplete="username"
+             class="w-full rounded-[10px] border-[1.5px] border-transparent bg-[#f1f3f5] py-[18px] pl-[52px] pr-12 text-xl text-[#1c1f23] outline-none transition placeholder:text-[#1c1f23] focus:border-[#042a4e] focus:bg-white" />
+    </div>
+    @if (form.controls.identifiant.touched && form.controls.identifiant.invalid) {
+      <p class="mt-1.5 text-[13px] text-[#c0392b]">Ce champ est obligatoire.</p>
+    }
+
+    <!-- Mot de passe -->
+    <label for="password" class="mt-[22px] text-[14.5px] font-medium text-[#3b3f45]">
+      Mot de passe académique
+    </label>
+
+    <div class="relative mt-2.5">
+      <svg class="pointer-events-none absolute left-[18px] top-1/2 -translate-y-1/2 text-[#5f6670]"
+           viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="15" r="4"/>
+        <path d="M11 12.5 20 4M16 8l2.5 2.5M18.5 5.5 21 8"/>
+      </svg>
+      <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+             autocomplete="current-password"
+             class="w-full rounded-[10px] border-[1.5px] border-transparent bg-[#f1f3f5] py-[18px] pl-[52px] pr-12 text-xl text-[#1c1f23] outline-none transition focus:border-[#042a4e] focus:bg-white" />
+      <button type="button" (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              class="absolute right-3.5 top-1/2 flex -translate-y-1/2 p-1 text-[#5f6670]">
+        @if (showPassword) {
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3l18 18"/>
+            <path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c5 0 8.5 4 10 6-.7 1-1.9 2.4-3.5 3.6M6.5 7.6C4.6 9 3.2 10.7 2 12c1.5 2 5 6 10 6 1.4 0 2.7-.3 3.8-.8"/>
+            <path d="M9.9 10a3 3 0 0 0 4.1 4.1"/>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        }
+      </button>
+    </div>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <p class="mt-1.5 text-[13px] text-[#c0392b]">Le mot de passe est obligatoire.</p>
+    }
+
+    <!-- Options -->
+    <div class="mt-[26px] flex items-center justify-between">
+      <label class="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-[#3b3f45]">
+        <input type="checkbox" formControlName="remember"
+               class="m-0 h-5 w-5 cursor-pointer accent-[#042a4e]" />
+        <span>Mémoriser sur cet appareil</span>
+      </label>
+      <svg class="text-[#6b7380]" viewBox="0 0 24 24" width="20" height="20" fill="none"
+           stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="13" height="10" rx="2"/>
+        <path d="M7 10V7a4 4 0 0 1 8 0v3"/>
+        <circle cx="19" cy="18" r="2.5" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Erreur globale -->
+    @if (error) {
+      <p class="mt-4 rounded-md bg-[#fdecea] px-3 py-2.5 text-[13px] text-[#c0392b]">{{ error }}</p>
+    }
+
+    <!-- Bouton -->
+    <button type="submit" [disabled]="loading"
+            class="mt-7 flex items-center justify-between gap-3 rounded-lg bg-[#042a4e] px-[22px] py-4 text-[21px] font-bold leading-tight text-white shadow-md transition hover:bg-[#063a6b] disabled:cursor-not-allowed disabled:opacity-65">
+      <span class="flex-1 text-center">
+        {{ loading ? 'Connexion...' : 'Accéder aux Valves Officielles' }}
+      </span>
+      @if (!loading) {
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      }
+    </button>
+    
+
+    <!-- Lien -->
+    <a href="/register" class="mt-7 flex items-center justify-center gap-2 text-[15px] font-medium text-[#8a5a2b] hover:underline">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M9.5 9.5a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.8"/>
+        <circle cx="12" cy="17" r=".6" fill="currentColor"/>
+      </svg>
+      Pas encore de compte ? Créer un compte étudiant 
+    </a>
+  </form>
+</main>

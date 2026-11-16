@@ -1,0 +1,100 @@
+<div class="mx-auto flex w-full max-w-6xl flex-col gap-4 font-sans text-[#042a4e] lg:h-[calc(100dvh-8rem)]">
+
+  <!-- ============ Bandeau (compact) ============ -->
+  <section class="shrink-0 rounded-xl bg-[#042a4e] p-4 text-white shadow-md sm:px-6">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
+          <span class="rounded bg-white/15 px-2 py-0.5 uppercase tracking-wider text-blue-100">Portail central Rectorat</span>
+          <span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-[#f3b46f]"></span> Session ouverte : Secrétariat Général Académique</span>
+        </p>
+        <h1 class="mt-2 text-2xl font-semibold leading-tight sm:text-3xl">Panneau d'Administration Numérique</h1>
+        <p class="mt-1 text-xs text-blue-200">
+          Registre certifié UNIKIK Kikwit • Horodatage légal :
+          <span class="font-medium text-white">{{ horodatage() }}</span>
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <button type="button" (click)="exporter()"
+                class="min-h-10 rounded-lg bg-white/15 px-4 py-2 text-sm font-medium transition hover:bg-white/25">
+          ⬇ Exporter Rapport
+        </button>
+      </div>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <p class="py-16 text-center text-neutral-500">Chargement du tableau de bord...</p>
+  } @else if (error()) {
+    <div class="mx-auto max-w-md rounded-lg bg-[#fdecea] p-5 text-center text-[#c0392b]">
+      {{ error() }}
+      <button type="button" (click)="charger()" class="mt-2 block w-full py-2 font-medium underline">Réessayer</button>
+    </div>
+  } @else {
+
+    <!-- ============ Statistiques (compactes) ============ -->
+    <section class="grid shrink-0 grid-cols-2 gap-3">
+      <article class="rounded-xl border-l-4 border-l-[#042a4e] bg-white px-4 py-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-neutral-600">Nombre d'étudiants</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-base">👥</span>
+        </div>
+        <p class="text-3xl font-semibold leading-tight">{{ etudiantsLabel() }}</p>
+        <p class="text-xs text-neutral-600">Étudiants inscrits</p>
+      </article>
+
+      <article class="rounded-xl border-l-4 border-l-[#8a5a2b] bg-white px-4 py-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-neutral-600">Nombre de publications</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-base">📢</span>
+        </div>
+        <p class="text-3xl font-semibold leading-tight">{{ publicationsLabel() }}</p>
+        <p class="text-xs text-neutral-600">Actes &amp; valves officielles</p>
+      </article>
+    </section>
+
+    <!-- ============ Publications récentes ============ -->
+    <section class="flex min-h-0 flex-1 flex-col rounded-xl bg-white p-4 shadow-sm sm:px-6">
+      <div class="flex shrink-0 flex-col gap-3 border-b border-neutral-200 pb-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 class="text-lg font-semibold sm:text-xl">Publications Récentes</h2>
+          <p class="text-xs text-neutral-600">Actes administratifs, communiqués officiels et avis académiques récemment publiés sur les valves</p>
+        </div>
+
+        <div class="flex gap-1 overflow-x-auto rounded-lg bg-neutral-100 p-1">
+          @for (t of tabs(); track t) {
+            <button type="button" (click)="tab.set(t)"
+                    class="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition"
+                    [class]="tab() === t ? 'bg-white text-[#042a4e] shadow-sm' : 'text-neutral-600 hover:text-[#042a4e]'">
+              {{ t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="mt-3 space-y-2">
+        @for (p of visibles(); track p.id) {
+          <article class="flex flex-col gap-2 rounded-lg border-l-4 bg-neutral-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                   [class]="barre(p)">
+            <div class="min-w-0 flex-1">
+              <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-600">
+                <span class="rounded bg-blue-100 px-2 py-0.5 font-medium text-blue-900">{{ p.category }}</span>
+                <span>{{ p.etudiant_cible }}</span>
+                <span>• {{ formatDate(p.created_at) }}</span>
+              </p>
+              <h3 class="mt-1 break-words text-base font-semibold leading-snug sm:text-lg">{{ p.titre }}</h3>
+              <p class="line-clamp-1 break-words text-sm text-neutral-600">{{ p.texte }}</p>
+            </div>
+
+            <span class="w-fit shrink-0 rounded-full px-3 py-1 text-xs font-medium" [class]="badge(p)">
+              {{ p.degre_urgence }}
+            </span>
+          </article>
+        } @empty {
+          <p class="rounded-lg bg-neutral-50 p-6 text-center text-neutral-500">Aucune publication pour le moment.</p>
+        }
+      </div>
+    </section>
+  }
+</div>

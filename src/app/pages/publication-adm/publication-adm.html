@@ -1,0 +1,121 @@
+<div class="mx-auto w-full max-w-6xl space-y-5 font-sans text-[#042a4e]">
+
+  <!-- Titre -->
+  <div class="flex flex-wrap items-center gap-3 border-b border-neutral-200 pb-3">
+    <h1 class="text-2xl font-semibold sm:text-3xl">Toutes les Publications</h1>
+    <span class="rounded-full bg-neutral-200 px-3 py-1 text-xs font-medium text-neutral-700">
+      {{ total() }} avis enregistrés
+    </span>
+  </div>
+
+  <!-- Filtres -->
+  <section class="grid gap-3 rounded-xl bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_220px_200px]">
+    <div class="flex items-center gap-2 rounded-lg bg-[#f1f3f5] px-3 py-2.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#042a4e] sm:col-span-2 lg:col-span-1">
+      <svg class="shrink-0 text-neutral-600" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Titre, Réf officielle, contenu..."
+             [value]="search()" (input)="onSearch($any($event.target).value)"
+             class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-neutral-500" />
+    </div>
+
+    <select [value]="category()" (change)="onCategory($any($event.target).value)"
+            class="rounded-lg bg-[#f1f3f5] px-3 py-2.5 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#042a4e]">
+      <option value="">Catégorie : Toutes</option>
+      @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+    </select>
+
+    <select [value]="urgence()" (change)="onUrgence($any($event.target).value)"
+            class="rounded-lg bg-[#f1f3f5] px-3 py-2.5 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#042a4e]">
+      <option value="">Urgence : Tous niveaux</option>
+      @for (u of urgences; track u) { <option [value]="u">{{ u }}</option> }
+    </select>
+  </section>
+
+  <!-- Liste -->
+  <section class="overflow-hidden rounded-xl bg-white shadow-sm">
+
+    <!-- En-têtes (écrans larges) -->
+    <div class="hidden grid-cols-[200px_1fr_190px_220px] gap-4 bg-neutral-100 px-5 py-3 text-xs font-medium uppercase tracking-wider text-neutral-600 md:grid">
+      <span>Réf / Sceau</span>
+      <span>Titre &amp; contenu sommaire</span>
+      <span>Catégorie</span>
+      <span>Destinataires</span>
+    </div>
+
+    @if (loading()) {
+      <p class="py-16 text-center text-neutral-500">Chargement des publications...</p>
+    } @else if (error()) {
+      <div class="m-5 rounded-lg bg-[#fdecea] p-5 text-center text-[#c0392b]">
+        {{ error() }}
+        <button type="button" (click)="retry()" class="mt-2 block w-full py-2 font-medium underline">Réessayer</button>
+      </div>
+    } @else {
+      @for (p of publications(); track p.id) {
+        <article class="grid gap-2 border-t border-neutral-200 px-4 py-4 first:border-t-0 md:grid-cols-[200px_1fr_190px_220px] md:gap-4 md:px-5">
+
+          <div class="min-w-0">
+            <p class="break-words text-sm font-semibold">{{ p.reference }}</p>
+            <p class="text-xs" [class]="urgenceClass(p)">{{ p.degre_urgence }}</p>
+          </div>
+
+          <div class="min-w-0">
+            <h2 class="break-words text-base font-semibold leading-snug">{{ p.titre }}</h2>
+            <p class="mt-1 line-clamp-1 break-words text-sm text-neutral-600">{{ p.texte }}</p>
+            <p class="mt-1 text-xs text-neutral-500">{{ formatDate(p.created_at) }}</p>
+          </div>
+
+          <div>
+            <span class="inline-block max-w-full break-words rounded bg-blue-100 px-2 py-1 text-xs font-medium text-blue-900">
+              {{ p.category }}
+            </span>
+          </div>
+
+          <div class="min-w-0">
+            <p class="break-words text-sm">{{ p.etudiant_cible }}</p>
+            @if (p.piece_jointe) {
+              <p class="text-xs text-neutral-500">📎 Pièce jointe</p>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="py-16 text-center text-neutral-500">Aucune publication trouvée.</p>
+      }
+    }
+
+    <!-- Pied : pagination -->
+    <footer class="flex flex-col gap-3 border-t border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-600 lg:flex-row lg:items-center lg:justify-between lg:px-5">
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <label class="flex items-center gap-2">
+          Afficher :
+          <select [value]="perPage()" (change)="onPerPage($any($event.target).value)"
+                  class="rounded-md bg-white px-2 py-1.5 outline-none ring-1 ring-neutral-200">
+            @for (n of perPageOptions; track n) { <option [value]="n">{{ n }} par page</option> }
+          </select>
+        </label>
+        <span>Affichage de {{ from() }} à {{ to() }} sur {{ total() }} publications</span>
+      </div>
+
+      @if (lastPage() > 1) {
+        <nav class="flex flex-wrap items-center gap-1" aria-label="Pagination">
+          <button type="button" (click)="goTo(page() - 1)" [disabled]="page() === 1" aria-label="Page précédente"
+                  class="flex h-10 w-10 items-center justify-center rounded-md bg-white ring-1 ring-neutral-200 transition hover:bg-neutral-100 disabled:opacity-40">‹</button>
+
+          @for (n of pages(); track $index) {
+            @if (n === '…') {
+              <span class="px-2">…</span>
+            } @else {
+              <button type="button" (click)="goTo(n)" [attr.aria-current]="n === page() ? 'page' : null"
+                      class="h-10 min-w-10 rounded-md px-3 font-medium transition"
+                      [class]="n === page() ? 'bg-[#042a4e] text-white' : 'bg-white ring-1 ring-neutral-200 hover:bg-neutral-100'">
+                {{ n }}
+              </button>
+            }
+          }
+
+          <button type="button" (click)="goTo(page() + 1)" [disabled]="page() === lastPage()" aria-label="Page suivante"
+                  class="flex h-10 w-10 items-center justify-center rounded-md bg-white ring-1 ring-neutral-200 transition hover:bg-neutral-100 disabled:opacity-40">›</button>
+        </nav>
+      }
+    </footer>
+  </section>
+</div>

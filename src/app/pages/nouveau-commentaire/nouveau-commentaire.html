@@ -1,0 +1,148 @@
+<div class="min-h-dvh bg-[#f6f7f9] font-sans text-[#042a4e]">
+
+  <!-- En-tête -->
+  <header class="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
+      <a routerLink="/valves" aria-label="Retour aux valves"
+         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-neutral-100">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div class="min-w-0 leading-tight">
+        <h1 class="truncate text-lg font-semibold">Commentaires</h1>
+        <p class="flex items-center gap-1.5 text-xs text-neutral-600">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#8a5a2b]"></span> Valves Officielles UNIKIK
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl space-y-4 px-4 py-5 sm:px-6">
+
+    @if (loading()) {
+      <p class="py-24 text-center text-neutral-500">Chargement...</p>
+    } @else if (error()) {
+      <div class="rounded-lg bg-[#fdecea] p-5 text-center text-[#c0392b]">
+        {{ error() }}
+        <button type="button" (click)="charger()" class="mt-2 block w-full py-2 font-medium underline">Réessayer</button>
+      </div>
+    } @else {
+
+      <!-- Résumé de la publication -->
+      @if (publication(); as p) {
+        <article class="rounded-xl border-l-4 border-l-[#c0392b] bg-white p-4 shadow-sm sm:p-5">
+          <p class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded bg-blue-100 px-2 py-0.5 font-medium text-blue-900">{{ p.category }}</span>
+            <span class="rounded bg-red-100 px-2 py-0.5 font-medium uppercase text-red-700">{{ p.degre_urgence }}</span>
+          </p>
+          <p class="mt-2 inline-block rounded bg-neutral-100 px-2 py-1 text-xs text-neutral-700">Réf : {{ p.reference }}</p>
+          <p class="mt-1 text-xs text-neutral-600">Publié le {{ formatDate(p.created_at) }}</p>
+
+          <h2 class="mt-3 break-words text-xl font-semibold leading-snug sm:text-2xl">{{ p.titre }}</h2>
+
+          <p class="mt-3 flex items-center gap-2 rounded-lg bg-neutral-50 p-3 text-sm">
+            <span class="text-neutral-600">Public concerné :</span>
+            <span class="font-medium">{{ p.etudiant_cible }}</span>
+          </p>
+
+          <p class="mt-3 break-words text-[15px] text-neutral-700"
+             [class.line-clamp-4]="!expanded()"
+             [class.whitespace-pre-line]="expanded()">{{ p.texte }}</p>
+          <button type="button" (click)="expanded.set(!expanded())"
+                  class="mt-2 min-h-11 text-sm font-medium text-[#8a5a2b] hover:underline">
+            {{ expanded() ? 'Réduire le texte' : "Lire l'avis complet" }}
+          </button>
+        </article>
+      }
+
+      <!-- Nouveau commentaire -->
+      <section class="rounded-xl bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-lg font-semibold">Donner votre avis</h2>
+
+        @if (canComment) {
+          <textarea [formControl]="message" rows="3" placeholder="Écrivez votre commentaire..."
+                    class="mt-3 w-full resize-y rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3 text-base outline-none transition placeholder:text-neutral-500 focus:border-[#042a4e] focus:bg-white"></textarea>
+
+          <div class="mt-2 flex items-center justify-between gap-3">
+            <span class="text-xs text-neutral-500">{{ message.value.length }} / {{ maxLength }}</span>
+            <button type="button" (click)="envoyer()" [disabled]="sending() || message.invalid"
+                    class="min-h-11 rounded-lg bg-[#042a4e] px-6 py-2 text-base font-medium text-white transition hover:bg-[#063a6b] disabled:opacity-50">
+              {{ sending() ? 'Envoi...' : 'Publier' }}
+            </button>
+          </div>
+
+          @if (formError()) {
+            <p class="mt-2 text-sm text-[#c0392b]" role="alert">{{ formError() }}</p>
+          }
+        } @else {
+          <p class="mt-2 rounded-lg bg-neutral-50 p-3 text-sm text-neutral-600">
+            Les commentaires sont réservés aux comptes étudiants.
+          </p>
+        }
+      </section>
+
+      <!-- Liste -->
+      <section>
+        <h2 class="mb-3 px-1 text-lg font-semibold">
+          {{ total() }} commentaire{{ total() > 1 ? 's' : '' }}
+        </h2>
+
+        @if (deleteError()) {
+          <p class="mb-3 rounded-lg bg-[#fdecea] px-4 py-3 text-sm text-[#c0392b]" role="alert">{{ deleteError() }}</p>
+        }
+
+        <div class="space-y-3">
+          @for (c of commentaires(); track c.id) {
+            <article class="rounded-xl bg-white p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1f3a5f] text-sm font-medium text-white" aria-hidden="true">
+                  {{ initiales(c) }}
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <p class="truncate text-[15px] font-medium">{{ nomAuteur(c) }}</p>
+                    <span class="text-xs text-neutral-500">{{ timeAgo(c.created_at) }}</span>
+                  </div>
+                  @if (c.etudiant?.promotion) {
+                    <p class="text-xs text-[#8a5a2b]">{{ c.etudiant?.promotion }}</p>
+                  }
+                  <p class="mt-2 whitespace-pre-line break-words text-[15px] text-neutral-700">{{ c.message }}</p>
+
+                  @if (peutSupprimer(c)) {
+                    @if (confirmId() === c.id) {
+                      <div class="mt-2 flex flex-wrap items-center gap-3">
+                        <span class="text-sm text-neutral-600">Supprimer ce commentaire ?</span>
+                        <button type="button" (click)="supprimer(c)" [disabled]="deletingId() === c.id"
+                                class="min-h-11 rounded-lg bg-[#c0392b] px-4 text-sm font-medium text-white disabled:opacity-60">
+                          {{ deletingId() === c.id ? 'Suppression...' : 'Oui, supprimer' }}
+                        </button>
+                        <button type="button" (click)="annulerSuppression()"
+                                class="min-h-11 px-3 text-sm text-neutral-600 hover:underline">Annuler</button>
+                      </div>
+                    } @else {
+                      <button type="button" (click)="demanderSuppression(c)"
+                              class="mt-2 min-h-11 text-sm text-[#c0392b] hover:underline">Supprimer</button>
+                    }
+                  }
+                </div>
+              </div>
+            </article>
+          } @empty {
+            <p class="rounded-xl bg-white p-8 text-center text-neutral-500">
+              Aucun commentaire pour l'instant. Soyez le premier à réagir.
+            </p>
+          }
+        </div>
+
+        @if (page() < lastPage()) {
+          <div class="flex justify-center pt-4">
+            <button type="button" (click)="loadMore()" [disabled]="loadingMore()"
+                    class="min-h-12 w-full rounded-lg bg-white px-8 py-3 text-base font-medium shadow-sm ring-1 ring-neutral-200 transition hover:bg-neutral-50 disabled:opacity-60 sm:w-auto">
+              {{ loadingMore() ? 'Chargement...' : 'Voir plus de commentaires' }}
+            </button>
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>

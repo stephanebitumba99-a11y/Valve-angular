@@ -1,0 +1,135 @@
+<main class="flex min-h-dvh flex-col items-center bg-[#f8f9fb] px-4 pb-10 pt-6 font-sans text-[#042a4e]">
+
+  <!-- En-tête -->
+  <header class="w-full max-w-lg text-center">
+    <p class="text-xs font-medium uppercase tracking-[0.12em] text-neutral-600 sm:text-sm">République Démocratique du Congo</p>
+    <img src="assets/logo.jpeg" alt="Logo Université de Kikwit"
+         class="mx-auto mt-3 h-24 w-24 rounded-xl bg-white object-contain p-1 shadow-md" />
+    <h1 class="mt-4 text-2xl font-semibold sm:text-3xl">UNIVERSITÉ DE KIKWIT</h1>
+    <p class="mt-1 text-sm italic text-[#8a5a2b]">« Science - Créativité - Développement »</p>
+    <span class="mt-4 inline-block rounded-full bg-blue-100 px-5 py-2 text-sm font-medium">
+      ● Portail Numérique des Valves • Inscription
+    </span>
+  </header>
+
+  <!-- Formulaire -->
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate
+        class="mt-6 w-full max-w-lg rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+
+    <h2 class="text-2xl font-medium">Créer un compte étudiant</h2>
+    <p class="mt-1 border-b border-neutral-200 pb-4 text-[15px] text-neutral-600">
+      Renseignez vos informations académiques pour accéder aux valves officielles.
+    </p>
+
+    @if (globalError()) {
+      <p class="mt-4 rounded-lg bg-[#fdecea] px-4 py-3 text-sm text-[#c0392b]" role="alert">{{ globalError() }}</p>
+    }
+
+    <!-- Nom + prénom -->
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="name" class="mb-1.5 block text-sm font-medium">Nom <span class="text-red-600">*</span></label>
+        <input id="name" type="text" formControlName="name" placeholder="Mukendi" autocomplete="family-name"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
+        @if (errorOf('name'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+      </div>
+      <div>
+        <label for="first_name" class="mb-1.5 block text-sm font-medium">Prénom <span class="text-red-600">*</span></label>
+        <input id="first_name" type="text" formControlName="first_name" placeholder="Christian" autocomplete="given-name"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
+        @if (errorOf('first_name'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+      </div>
+    </div>
+
+    <!-- Sexe -->
+    <fieldset class="mt-4">
+      <legend class="mb-1.5 text-sm font-medium">Sexe <span class="text-red-600">*</span></legend>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-[#f1f3f5] px-4 py-3.5 text-base transition has-[:checked]:bg-blue-100">
+          <input type="radio" formControlName="gender" value="homme" class="h-5 w-5 accent-[#042a4e]" />
+          Masculin (M)
+        </label>
+        <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-[#f1f3f5] px-4 py-3.5 text-base transition has-[:checked]:bg-blue-100">
+          <input type="radio" formControlName="gender" value="femme" class="h-5 w-5 accent-[#042a4e]" />
+          Féminin (F)
+        </label>
+      </div>
+      @if (errorOf('gender'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+    </fieldset>
+
+    <!-- Promotion -->
+    <div class="mt-4">
+      <label for="promotion" class="mb-1.5 block text-sm font-medium">Promotion / Niveau d'études <span class="text-red-600">*</span></label>
+      <select id="promotion" formControlName="promotion"
+              class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition focus:border-[#042a4e] focus:bg-white">
+        <option value="" disabled>Sélectionnez votre promotion</option>
+        @for (p of promotions; track p) { <option [value]="p">{{ p }}</option> }
+      </select>
+      @if (errorOf('promotion'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+    </div>
+
+    <!-- Email -->
+    <div class="mt-4">
+      <label for="email" class="mb-1.5 block text-sm font-medium">Adresse email <span class="text-red-600">*</span></label>
+      <input id="email" type="email" formControlName="email" placeholder="etudiant@unikik.ac.cd ou personnel" autocomplete="email"
+             class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
+      @if (errorOf('email'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="mt-4">
+      <label for="password" class="mb-1.5 block text-sm font-medium">Mot de passe académique <span class="text-red-600">*</span></label>
+      <div class="relative">
+        <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+               placeholder="Min. 8 caractères" autocomplete="new-password"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] py-3.5 pl-4 pr-12 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
+        <button type="button" (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-neutral-600">
+          @if (showPassword()) {
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c5 0 8.5 4 10 6-.7 1-1.9 2.4-3.5 3.6M6.5 7.6C4.6 9 3.2 10.7 2 12c1.5 2 5 6 10 6 1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>
+          } @else {
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          }
+        </button>
+      </div>
+      @if (errorOf('password'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+    </div>
+
+    <!-- Confirmation -->
+    <div class="mt-4">
+      <label for="password_confirmation" class="mb-1.5 block text-sm font-medium">Confirmer le mot de passe <span class="text-red-600">*</span></label>
+      <div class="relative">
+        <input id="password_confirmation" [type]="showConfirm() ? 'text' : 'password'" formControlName="password_confirmation"
+               placeholder="Répétez votre mot de passe" autocomplete="new-password"
+               class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] py-3.5 pl-4 pr-12 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
+        <button type="button" (click)="showConfirm.set(!showConfirm())"
+                [attr.aria-label]="showConfirm() ? 'Masquer la confirmation' : 'Afficher la confirmation'"
+                class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-neutral-600">
+          @if (showConfirm()) {
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c5 0 8.5 4 10 6-.7 1-1.9 2.4-3.5 3.6M6.5 7.6C4.6 9 3.2 10.7 2 12c1.5 2 5 6 10 6 1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>
+          } @else {
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          }
+        </button>
+      </div>
+      @if (errorOf('password_confirmation'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
+    </div>
+
+    <!-- Information -->
+    <p class="mt-5 flex items-start gap-3 rounded-lg bg-[#f1f3f5] p-4 text-sm text-neutral-700">
+      <svg class="mt-0.5 shrink-0 text-[#042a4e]" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 8v.01"/></svg>
+      Ce compte sera vérifié auprès du Secrétariat Général Académique de Kikwit pour la validation de vos délibérations et avis de session.
+    </p>
+
+    <button type="submit" [disabled]="loading()"
+            class="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#042a4e] px-6 py-4 text-lg font-medium text-white shadow-md transition hover:bg-[#063a6b] disabled:opacity-60">
+      {{ loading() ? 'Création du compte...' : 'Créer mon compte étudiant' }}
+      @if (!loading()) { <span aria-hidden="true">→</span> }
+    </button>
+  </form>
+
+  <a routerLink="/" class="mt-6 text-base font-medium text-[#042a4e] hover:underline">
+    Déjà inscrit ? Se connecter aux valves →
+  </a>
+</main>
