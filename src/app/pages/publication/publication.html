@@ -120,10 +120,6 @@
               <p class="break-words text-sm font-medium">Pour : {{ u.etudiant_cible }}</p>
 
               <div class="flex flex-col gap-2 sm:flex-row">
-                <a [routerLink]="['/valves', u.id, 'commentaires']"
-                   class="flex min-h-11 w-full items-center justify-center rounded-md bg-white/15 px-6 py-3 text-base font-medium transition hover:bg-white/25 sm:w-auto">
-                  💬 Commentaires
-                </a>
                 <button type="button" (click)="toggle(u)"
                         class="min-h-11 w-full rounded-md bg-white px-6 py-3 text-base font-medium text-[#042a4e] transition hover:bg-blue-50 sm:w-auto">
                   {{ expanded().has(u.id) ? 'Réduire' : "Lire l'avis" }} →

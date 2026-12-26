@@ -29,13 +29,13 @@
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div>
         <label for="name" class="mb-1.5 block text-sm font-medium">Nom <span class="text-red-600">*</span></label>
-        <input id="name" type="text" formControlName="name" placeholder="Mukendi" autocomplete="family-name"
+        <input id="name" type="text" formControlName="name" placeholder="BITUMBA" autocomplete="family-name"
                class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
         @if (errorOf('name'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
       </div>
       <div>
         <label for="first_name" class="mb-1.5 block text-sm font-medium">Prénom <span class="text-red-600">*</span></label>
-        <input id="first_name" type="text" formControlName="first_name" placeholder="Christian" autocomplete="given-name"
+        <input id="first_name" type="text" formControlName="first_name" placeholder="Stéphane" autocomplete="given-name"
                class="w-full rounded-lg border-[1.5px] border-transparent bg-[#f1f3f5] px-4 py-3.5 text-base outline-none transition placeholder:text-neutral-400 focus:border-[#042a4e] focus:bg-white" />
         @if (errorOf('first_name'); as e) { <p class="mt-1 text-sm text-[#c0392b]">{{ e }}</p> }
       </div>
