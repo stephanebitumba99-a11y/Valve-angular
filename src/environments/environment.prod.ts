@@ -1,5 +1,5 @@
-export const environment = {
+﻿export const environment = {
   production: true,
-  apiUrl: 'https://VOTRE-API.onrender.com/api',
-  storageUrl: 'https://VOTRE-API.onrender.com/storage',
+  apiUrl: 'https://valve-api-zor0.onrender.com/api',
+  storageUrl: 'https://valve-api-zor0.onrender.com/storage',
 };
