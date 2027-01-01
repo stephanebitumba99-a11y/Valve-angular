@@ -1,1 +1,7 @@
 <router-outlet />
+@if (installEvent()) {
+  <button type="button" (click)="installer()"
+          class="fixed bottom-4 right-4 z-50 rounded-lg bg-[#042a4e] px-4 py-3 font-bold text-white shadow-lg">
+    Installer l'application
+  </button>
+}
